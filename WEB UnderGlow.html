@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wardz Garage — Pasang, Nyalain &amp; Connect Underglow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0910;
+    --panel:#141019;
+    --ink:#ece7f5;
+    --muted:#9d93b3;
+    --purple:#b026ff;
+    --pink:#ff2e88;
+    --cyan:#22e0ff;
+    --line:#2a2238;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:70px 22px 60px;
+    text-align:center;
+    border-bottom:1px dashed var(--line);
+    background:
+      radial-gradient(ellipse 70% 90% at 50% 130%, rgba(176,38,255,.28), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 15% 0%, rgba(34,224,255,.10), transparent 70%);
+  }
+
+  .hero .tag{
+    font-family:'Caveat',cursive;
+    font-size:1.5rem;
+    color:var(--cyan);
+    transform:rotate(-3deg);
+    display:inline-block;
+    margin-bottom:6px;
+  }
+
+  .hero h1{
+    font-size:clamp(2rem,6vw,3.6rem);
+    line-height:1.05;
+    font-weight:700;
+    letter-spacing:-1px;
+    transform:rotate(-1.2deg);
+  }
+
+  .hero h1 em{
+    font-style:normal;
+    color:var(--purple);
+    text-shadow:0 0 26px rgba(176,38,255,.75);
+  }
+
+  .hero p{
+    max-width:520px;
+    margin:18px auto 0;
+    color:var(--muted);
+    font-size:1.02rem;
+  }
+
+  .scribble{
+    width:210px;
+    height:14px;
+    margin:20px auto 0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='14'%3E%3Cpath d='M2 9 C 40 2, 70 12, 105 7 S 170 2, 208 8' stroke='%23ff2e88' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;
+  }
+
+  /* Tombol beli di hero */
+  .buy-hero{
+    display:inline-block;
+    margin-top:26px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    letter-spacing:.5px;
+    color:#0b0910;
+    background:linear-gradient(135deg,#4dff7a,#22e0ff);
+    text-decoration:none;
+    padding:14px 32px;
+    border-radius:40px;
+    transition:transform .18s ease, box-shadow .35s ease, filter .3s ease;
+    box-shadow:0 6px 0 #1a7a3a, 0 0 24px rgba(77,255,122,.35);
+  }
+  .buy-hero:hover{filter:brightness(1.08);transform:translateY(-2px);}
+  .buy-hero:active{transform:translateY(4px);box-shadow:0 2px 0 #1a7a3a;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px;}
+
+  section{padding:64px 0;}
+
+  .kicker{
+    font-family:'Caveat',cursive;
+    font-size:1.45rem;
+    color:var(--pink);
+    display:inline-block;
+    transform:rotate(-2deg);
+    margin-bottom:4px;
+  }
+
+  .h2{
+    font-size:clamp(1.5rem,4vw,2.2rem);
+    line-height:1.15;
+    margin-bottom:8px;
+  }
+
+  .sub{color:var(--muted);margin-bottom:34px;max-width:560px;}
+
+  /* ===================================================
+     SIMULATOR
+     =================================================== */
+  .sim{
+    margin-top:26px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:22px 8px 20px 10px;
+    padding:26px 24px 30px;
+    position:relative;
+    overflow:hidden;
+    transition:border-color .4s ease;
+  }
+
+  .sim::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse 60% 70% at 50% 100%, var(--ambient,transparent), transparent 70%);
+    transition:background .7s ease;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .vehicle-toggle{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-bottom:14px;
+    position:relative;
+    z-index:2;
+  }
+
+  .vehicle-toggle button{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.82rem;
+    font-weight:500;
+    letter-spacing:.3px;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--line);
+    padding:7px 16px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:color .25s ease, border-color .25s ease, background .25s ease, transform .2s ease;
+  }
+
+  .vehicle-toggle button:hover{color:var(--ink);border-color:#4a3a66;}
+  .vehicle-toggle button.active{
+    color:#0b0910;
+    background:linear-gradient(135deg,#e9d9ff,#b026ff);
+    border-color:transparent;
+    box-shadow:0 0 18px rgba(176,38,255,.45);
+  }
+
+  .stage{
+    position:relative;
+    z-index:1;
+    height:200px;
+    display:grid;
+    place-items:end center;
+    margin-bottom:4px;
+  }
+
+  .ground{
+    position:absolute;
+    bottom:26px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(340px,80%);
+    height:2px;
+    background:linear-gradient(90deg,transparent,#2a2238 20%,#2a2238 80%,transparent);
+    z-index:0;
+  }
+
+  .shadow{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:220px;
+    height:18px;
+    background:rgba(0,0,0,.55);
+    border-radius:50%;
+    filter:blur(10px);
+    z-index:0;
+    transition:width .5s cubic-bezier(.4,0,.2,1), opacity .4s ease;
+  }
+  .sim.is-motor .shadow{width:150px;}
+
+  .floor-glow{
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:320px;
+    height:70px;
+    border-radius:50%;
+    background:transparent;
+    filter:blur(20px);
+    opacity:0;
+    transition:opacity .55s ease, background .5s ease, width .55s cubic-bezier(.4,0,.2,1);
+    z-index:0;
+    pointer-events:none;
+  }
+  .sim.on .floor-glow{opacity:.9;}
+  .sim.is-motor .floor-glow{width:230px;}
+
+  .vehicle{
+    position:relative;
+    width:250px;
+    height:130px;
+    z-index:2;
+    transition:width .5s cubic-bezier(.4,0,.2,1), height .5s cubic-bezier(.4,0,.2,1);
+  }
+  .sim.is-motor .vehicle{width:200px;height:140px;}
+
+  .vehicle .car,
+  .vehicle .motor{
+    position:absolute;
+    inset:0;
+    transition:opacity .42s ease, transform .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ---------- MOBIL ---------- */
+  .car{opacity:1;transform:translateY(0) scale(1);}
+  .sim.is-motor .car{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;}
+
+  .car .chassis{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    width:236px;
+    height:54px;
+    background:linear-gradient(#241c33,#171122);
+    border:2px solid #3a2f4f;
+    border-radius:24px 28px 14px 14px;
+    z-index:2;
+  }
+
+  .car .cabin{
+    position:absolute;
+    bottom:82px;
+    left:50%;
+    transform:translateX(-50%);
+    width:118px;
+    height:38px;
+    background:linear-gradient(#241c33,#1a1326);
+    border:2px solid #3a2f4f;
+    border-bottom:none;
+    border-radius:26px 30px 0 0;
+    z-index:1;
+  }
+  .car .cabin::after{
+    content:'';
+    position:absolute;
+    top:6px;left:10px;right:10px;bottom:0;
+    background:linear-gradient(#0f0b17,#1c1429);
+    border-radius:18px 22px 0 0;
+  }
+
+  .car .wheel{
+    position:absolute;
+    bottom:20px;
+    width:32px;height:32px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 45%,#2a2238,#0d0a13 70%);
+    border:3px solid #3a2f4f;
+    z-index:3;
+  }
+  .car .wheel.l{left:22px;}
+  .car .wheel.r{right:22px;}
+
+  .car .glow-strip{
+    position:absolute;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%);
+    width:210px;
+    height:8px;
+    border-radius:10px;
+    background:#2a2238;
+    filter:blur(.6px);
+    transition:background .4s ease, box-shadow .45s ease;
+    z-index:4;
+  }
+
+  /* ---------- MOTOR ---------- */
+  .motor{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;}
+  .sim.is-motor .motor{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+
+  .motor .wheel-m{
+    position:absolute;
+    bottom:16px;
+    width:40px;height:40px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 45%,#2a2238,#0d0a13 70%);
+    border:3px solid #3a2f4f;
+    z-index:3;
+  }
+  .motor .wheel-m.rear{left:14px;}
+  .motor .wheel-m.front{right:14px;}
+
+  .motor .frame{
+    position:absolute;
+    bottom:44px;
+    left:44px;
+    right:42px;
+    height:26px;
+    background:linear-gradient(#241c33,#171122);
+    border:2px solid #3a2f4f;
+    border-radius:12px 18px 8px 12px;
+    transform:skewX(-8deg);
+    z-index:2;
+  }
+
+  .motor .seat{
+    position:absolute;
+    bottom:70px;
+    left:50px;
+    width:84px;
+    height:11px;
+    background:linear-gradient(#2c2140,#1d1529);
+    border:2px solid #3a2f4f;
+    border-radius:10px 16px 5px 5px;
+    transform:skewX(-8deg);
+    z-index:2;
+  }
+
+  .motor .tank{
+    position:absolute;
+    bottom:56px;
+    right:52px;
+    width:48px;
+    height:18px;
+    background:linear-gradient(#2c2140,#1d1529);
+    border:2px solid #3a2f4f;
+    border-radius:10px 14px 6px 6px;
+    transform:skewX(-8deg);
+    z-index:2;
+  }
+
+  .motor .fork{
+    position:absolute;
+    bottom:40px;
+    right:30px;
+    width:4px;
+    height:44px;
+    background:#3a2f4f;
+    border-radius:3px;
+    transform:rotate(18deg);
+    transform-origin:bottom center;
+    z-index:1;
+  }
+
+  .motor .handle{
+    position:absolute;
+    bottom:82px;
+    right:20px;
+    width:30px;
+    height:5px;
+    background:#4a3a66;
+    border-radius:4px;
+    transform:rotate(-14deg);
+    z-index:2;
+  }
+
+  .motor .glow-strip{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    width:150px;
+    height:7px;
+    border-radius:10px;
+    background:#2a2238;
+    filter:blur(.6px);
+    transition:background .4s ease, box-shadow .45s ease;
+    z-index:4;
+  }
+
+  /* ---------- kontrol ---------- */
+  .sim-controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    margin-top:22px;
+    position:relative;
+    z-index:1;
+  }
+
+  .power-btn{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    letter-spacing:.5px;
+    color:#0b0910;
+    background:linear-gradient(135deg,#e9d9ff,#b026ff);
+    border:none;
+    padding:14px 30px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .35s ease, filter .3s ease, background .35s ease;
+    box-shadow:0 6px 0 #5d0f8f, 0 0 0 rgba(176,38,255,0);
+  }
+  .power-btn:hover{filter:brightness(1.08);}
+  .power-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #5d0f8f;}
+  .sim.on .power-btn{
+    background:linear-gradient(135deg,#ff5aa0,#ff2e88);
+    box-shadow:0 6px 0 #8f0f3d, 0 0 30px rgba(255,46,136,.55);
+  }
+
+  .swatches{display:flex;gap:9px;}
+
+  .swatch{
+    width:30px;height:30px;
+    border-radius:50%;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    outline:none;
+  }
+  .swatch:hover{transform:scale(1.15);}
+  .swatch.active{border-color:#fff;transform:scale(1.15);box-shadow:0 0 12px currentColor;}
+  .swatch.s1{background:#b026ff;color:#b026ff;}
+  .swatch.s2{background:#22e0ff;color:#22e0ff;}
+  .swatch.s3{background:#ff2e88;color:#ff2e88;}
+  .swatch.s4{background:#4dff7a;color:#4dff7a;}
+  .swatch.s5{background:#ffd23f;color:#ffd23f;}
+
+  .sim-status{
+    text-align:center;
+    font-family:'Caveat',cursive;
+    font-size:1.3rem;
+    color:var(--muted);
+    margin-top:14px;
+    min-height:28px;
+    position:relative;
+    z-index:1;
+    transition:color .35s ease;
+  }
+  .sim.on .sim-status{color:var(--cyan);}
+
+  .bright-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content:center;
+    margin-top:14px;
+    position:relative;
+    z-index:1;
+    color:var(--muted);
+    font-size:.9rem;
+  }
+
+  input[type=range]{
+    -webkit-appearance:none;
+    width:180px;height:6px;
+    border-radius:6px;
+    background:var(--line);
+    outline:none;
+    cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--purple);
+    box-shadow:0 0 12px rgba(176,38,255,.8);
+    transition:transform .18s ease;
+    cursor:grab;
+  }
+  input[type=range]::-webkit-slider-thumb:active{transform:scale(1.2);cursor:grabbing;}
+  input[type=range]::-moz-range-thumb{
+    width:20px;height:20px;border:none;
+    border-radius:50%;
+    background:var(--purple);
+  }
+
+  /* Tombol beli setelah simulator */
+  .buy-cta{
+    text-align:center;
+    margin-top:28px;
+    position:relative;
+    z-index:1;
+  }
+  .buy-btn{
+    display:inline-block;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:.5px;
+    color:#0b0910;
+    background:linear-gradient(135deg,#4dff7a,#22e0ff);
+    text-decoration:none;
+    padding:16px 38px;
+    border-radius:40px;
+    transition:transform .18s ease, box-shadow .35s ease, filter .3s ease;
+    box-shadow:0 6px 0 #1a7a3a, 0 0 26px rgba(77,255,122,.3);
+  }
+  .buy-btn:hover{filter:brightness(1.08);transform:translateY(-2px);}
+  .buy-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1a7a3a;}
+  .buy-note{
+    display:block;
+    margin-top:10px;
+    font-size:.85rem;
+    color:var(--muted);
+  }
+
+  /* ===== STEPS ===== */
+  .steps{display:grid;gap:16px;margin-top:8px;}
+
+  .step{
+    display:flex;
+    gap:18px;
+    padding:22px 24px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:4px 18px 6px 16px;
+    transition:transform .3s cubic-bezier(.4,0,.2,1), border-color .3s ease, background .3s ease;
+  }
+  .step:nth-child(2n){border-radius:18px 4px 16px 6px;}
+  .step:nth-child(3n){border-radius:10px 20px 4px 14px;}
+  .step:hover{transform:translateX(4px);border-color:var(--purple);background:#181222;}
+
+  .num{
+    flex-shrink:0;
+    font-family:'Caveat',cursive;
+    font-size:2rem;
+    line-height:1;
+    color:var(--purple);
+    width:44px;
+    text-align:center;
+    transform:rotate(-4deg);
+  }
+  .step:nth-child(2n) .num{color:var(--cyan);transform:rotate(3deg);}
+  .step:nth-child(3n) .num{color:var(--pink);}
+
+  .step h3{font-size:1.05rem;margin-bottom:4px;color:#f3edff;}
+  .step p{font-size:.95rem;color:var(--muted);}
+  .step strong{color:var(--ink);}
+
+  /* ===================================================
+     SECTION CONNECT VIA WIFI
+     =================================================== */
+  .wifi-flow{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-top:8px;
+    position:relative;
+  }
+
+  @media (max-width:760px){
+    .wifi-flow{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:440px){
+    .wifi-flow{grid-template-columns:1fr;}
+  }
+
+  .wifi-node{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px 6px 16px 8px;
+    padding:20px 18px;
+    position:relative;
+    text-align:center;
+    transition:border-color .3s ease, transform .3s cubic-bezier(.4,0,.2,1);
+  }
+  .wifi-node:nth-child(2n){border-radius:6px 16px 8px 14px;}
+  .wifi-node:hover{border-color:var(--cyan);transform:translateY(-4px);}
+
+  .wifi-node .step-tag{
+    font-family:'Caveat',cursive;
+    font-size:1.2rem;
+    color:var(--cyan);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  .wifi-node .ico{
+    font-size:1.8rem;
+    display:block;
+    margin-bottom:8px;
+  }
+
+  .wifi-node h4{font-size:.98rem;margin-bottom:4px;}
+  .wifi-node p{font-size:.84rem;color:var(--muted);}
+
+  /* IP highlight box */
+  .ip-box{
+    margin-top:24px;
+    background:linear-gradient(135deg,#1a1230,#160e26);
+    border:1px solid #3a2f4f;
+    border-radius:16px 6px 18px 8px;
+    padding:26px 24px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .ip-box::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse 60% 100% at 50% 120%, rgba(34,224,255,.15), transparent 70%);
+    pointer-events:none;
+  }
+
+  .ip-box .label{
+    font-size:.82rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    position:relative;
+  }
+
+  .ip-address{
+    font-family:'Space Grotesk',monospace;
+    font-size:clamp(1.6rem,6vw,2.6rem);
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--cyan);
+    text-shadow:0 0 20px rgba(34,224,255,.6);
+    margin:8px 0;
+    position:relative;
+    user-select:all;
+    cursor:pointer;
+    transition:transform .2s ease;
+  }
+  .ip-address:active{transform:scale(.97);}
+
+  .ip-hint{
+    font-size:.82rem;
+    color:var(--muted);
+    position:relative;
+  }
+
+  .copy-btn{
+    margin-top:14px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.82rem;
+    font-weight:500;
+    color:var(--cyan);
+    background:transparent;
+    border:1px solid rgba(34,224,255,.4);
+    padding:8px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:background .25s ease, color .25s ease, transform .15s ease;
+    position:relative;
+  }
+  .copy-btn:hover{background:rgba(34,224,255,.1);}
+  .copy-btn:active{transform:scale(.95);}
+  .copy-btn.copied{background:rgba(77,255,122,.15);border-color:#4dff7a;color:#4dff7a;}
+
+  /* detail langkah wifi */
+  .wifi-detail{
+    margin-top:28px;
+    display:grid;
+    gap:14px;
+  }
+
+  .wifi-detail .item{
+    display:flex;
+    gap:16px;
+    padding:18px 20px;
+    background:var(--panel);
+    border-left:3px solid var(--cyan);
+    border-radius:4px 12px 12px 4px;
+    transition:background .3s ease;
+  }
+  .wifi-detail .item:hover{background:#181222;}
+
+  .wifi-detail .item .n{
+    font-family:'Caveat',cursive;
+    font-size:1.6rem;
+    color:var(--cyan);
+    line-height:1;
+    flex-shrink:0;
+  }
+
+  .wifi-detail .item h4{font-size:.95rem;margin-bottom:2px;}
+  .wifi-detail .item p{font-size:.88rem;color:var(--muted);}
+  .wifi-detail .item strong{color:var(--ink);}
+
+  .wifi-note{
+    margin-top:20px;
+    padding:14px 18px;
+    background:rgba(255,210,63,.07);
+    border-left:3px solid #ffd23f;
+    border-radius:4px;
+    font-size:.87rem;
+    color:#d8cfc0;
+  }
+  .wifi-note strong{color:#ffd23f;}
+
+  /* ===== GALERI ===== */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:16px;
+    margin-top:8px;
+  }
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px 20px 8px 18px;
+    overflow:hidden;
+    transition:transform .3s cubic-bezier(.4,0,.2,1), border-color .3s ease;
+    cursor:pointer;
+  }
+  .card:nth-child(2n){border-radius:20px 6px 18px 8px;}
+  .card:hover{transform:translateY(-5px) rotate(-.5deg);border-color:var(--pink);}
+
+  .card .thumb{
+    height:150px;
+    display:grid;
+    place-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .thumb .mini-car{
+    width:110px;height:34px;
+    background:#0d0a13;
+    border-radius:16px 20px 8px 8px;
+    position:relative;
+    border:2px solid #3a2f4f;
+  }
+  .thumb .mini-car::before{
+    content:'';
+    position:absolute;top:-14px;left:26px;
+    width:56px;height:18px;
+    background:#0d0a13;
+    border:2px solid #3a2f4f;border-bottom:none;
+    border-radius:16px 18px 0 0;
+  }
+  .thumb .mini-glow{
+    position:absolute;
+    bottom:38px;left:50%;
+    transform:translateX(-50%);
+    width:140px;height:26px;
+    border-radius:50%;
+    filter:blur(12px);
+    opacity:.9;
+  }
+
+  .card .info{padding:14px 16px 18px;}
+  .card .info h4{font-size:1rem;margin-bottom:2px;}
+  .card .info span{
+    font-family:'Caveat',cursive;
+    font-size:1.15rem;
+    color:var(--muted);
+  }
+
+  .g1 .thumb{background:radial-gradient(circle at 50% 90%, rgba(176,38,255,.35), transparent 65%),#191225;}
+  .g1 .mini-glow{background:#b026ff;}
+  .g2 .thumb{background:radial-gradient(circle at 50% 90%, rgba(34,224,255,.35), transparent 65%),#101d24;}
+  .g2 .mini-glow{background:#22e0ff;}
+  .g3 .thumb{background:radial-gradient(circle at 50% 90%, rgba(255,46,136,.35), transparent 65%),#24101a;}
+  .g3 .mini-glow{background:#ff2e88;}
+  .g4 .thumb{background:radial-gradient(circle at 50% 90%, rgba(77,255,122,.30), transparent 65%),#0f2418;}
+  .g4 .mini-glow{background:#4dff7a;}
+
+  /* ===== TIPS ===== */
+  .tips{
+    margin-top:10px;
+    background:rgba(255,210,63,.06);
+    border:1px dashed rgba(255,210,63,.5);
+    border-radius:14px 4px 16px 6px;
+    padding:24px 26px;
+  }
+  .tips h3{font-size:1.05rem;margin-bottom:12px;color:#ffd23f;}
+  .tips ul{list-style:none;display:grid;gap:10px;}
+  .tips li{position:relative;padding-left:24px;font-size:.94rem;color:#d8cfc0;}
+  .tips li::before{
+    content:'›';
+    position:absolute;left:4px;top:-1px;
+    color:#ffd23f;font-weight:700;font-size:1.2rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    border-top:1px dashed var(--line);
+    padding:38px 22px 50px;
+    text-align:center;
+    color:var(--muted);
+    font-size:.9rem;
+  }
+  footer .sig{
+    font-family:'Caveat',cursive;
+    font-size:1.6rem;
+    color:var(--white);
+    display:block;
+    margin-bottom:6px;
+    transform:rotate(-1.5deg);
+  }
+  footer a{color:var(--cyan);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  .footer-buy{
+    display:inline-block;
+    margin:18px 0 14px;
+    font-weight:700;
+    font-size:.95rem;
+    color:#0b0910 !important;
+    background:linear-gradient(135deg,#4dff7a,#22e0ff);
+    padding:12px 30px;
+    border-radius:40px;
+    text-decoration:none !important;
+    transition:filter .3s ease, transform .18s ease;
+    box-shadow:0 4px 0 #1a7a3a;
+  }
+  .footer-buy:hover{filter:brightness(1.08);transform:translateY(-2px);}
+  .footer-buy:active{transform:translateY(3px);box-shadow:0 1px 0 #1a7a3a;}
+
+  /* ===== ANIMASI MASUK ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:600px){
+    .step{flex-direction:column;gap:8px;}
+    .num{width:auto;text-align:left;transform:rotate(0);font-size:1.6rem;}
+    .vehicle{width:210px;}
+    .car .chassis{width:200px;}
+    .car .glow-strip{width:176px;}
+    .floor-glow{width:260px;}
+    .sim.is-motor .vehicle{width:180px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <span class="tag">dari bengkel kecil di garasi…</span>
+  <h1>Nyalain <em>Underglow</em><br>Wardz Garage</h1>
+  <p>Panduan santai buat kamu yang baru beli kit underglow dan bingung mulai dari mana. Coba dulu simulatornya di bawah, baru pasang beneran.</p>
+  <div class="scribble"></div>
+  <!-- <a class="buy-hero" href="https://wa.me/6281234567890?text=Halo%20Wardz%20Garage%2C%20saya%20mau%20beli%20kit%20underglow" target="_blank" rel="noopener">🛒 Beli Kit Underglow</a> -->
+</header>
+
+<div class="wrap">
+
+  <!-- ================= SIMULATOR ================= -->
+  <section>
+    <span class="kicker">coba dulu, gratis</span>
+    <h2 class="h2">Simulator UnderGlow</h2>
+    <p class="sub">Pilih mau mobil atau motor, klik tombol power, ganti warna, atur terangnya. Ini cuma bayangan — yang asli lebih nendang.</p>
+
+    <div class="sim is-car" id="sim">
+
+      <div class="vehicle-toggle" role="group" aria-label="Pilih kendaraan">
+        <button id="btnCar" class="active" aria-pressed="true">Mobil</button>
+        <button id="btnMotor" aria-pressed="false">Motor</button>
+      </div>
+
+      <div class="stage">
+        <div class="ground"></div>
+        <div class="shadow"></div>
+        <div class="floor-glow" id="floor"></div>
+
+        <div class="vehicle">
+          <div class="car" aria-hidden="true">
+            <div class="cabin"></div>
+            <div class="chassis"></div>
+            <div class="wheel l"></div>
+            <div class="wheel r"></div>
+            <div class="glow-strip" data-glow></div>
+          </div>
+
+          <div class="motor" aria-hidden="true">
+            <div class="wheel-m rear"></div>
+            <div class="wheel-m front"></div>
+            <div class="fork"></div>
+            <div class="frame"></div>
+            <div class="seat"></div>
+            <div class="tank"></div>
+            <div class="handle"></div>
+            <div class="glow-strip" data-glow></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <button class="power-btn" id="powerBtn" aria-pressed="false">Nyalakan</button>
+        <div class="swatches" role="group" aria-label="Pilih warna">
+          <button class="swatch s1 active" data-color="#b026ff" aria-label="Ungu"></button>
+          <button class="swatch s2" data-color="#22e0ff" aria-label="Biru"></button>
+          <button class="swatch s3" data-color="#ff2e88" aria-label="Pink"></button>
+          <button class="swatch s4" data-color="#4dff7a" aria-label="Hijau"></button>
+          <button class="swatch s5" data-color="#ffd23f" aria-label="Kuning"></button>
+        </div>
+      </div>
+
+      <div class="bright-row">
+        <span>Redup</span>
+        <input type="range" id="bright" min="10" max="100" value="75" aria-label="Kecerahan">
+        <span>Terang</span>
+      </div>
+
+      <div class="sim-status" id="status">Lampu masih mati. Tekan tombol di atas.</div>
+    </div>
+
+    <!-- Link co barang di bawah simulator -->
+    <!-- <div class="buy-cta">
+      <a class="buy-btn" href="https://wa.me/6281234567890?text=Halo%20Wardz%20Garage%2C%20saya%20mau%20beli%20kit%20underglow" target="_blank" rel="noopener">🛒 Pesan Sekarang</a>
+      <span class="buy-note">Ready stock — bisa COD atau kirim ke seluruh Indonesia.</span>
+    </div> -->
+  </section>
+
+  <!-- ================= LANGKAH ================= -->
+  <section>
+    <span class="kicker">langkah demi langkah</span>
+    <h2 class="h2">Cara Menyalakan</h2>
+    <p class="sub">Urutannya jangan dibalik ya. Kelistrikan itu bukan main-main.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">01</div>
+        <div><h3>Matikan mesin dulu</h3>
+        <p>Kunci kontak posisi <strong>OFF</strong>. Semua pengecekan awal dilakukan saat kendaraan diam — biar aman dan nggak ada korsleting mendadak.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="num">02</div>
+        <div><h3>Cek kabel &amp; sekring</h3>
+        <p>Pastikan kabel modul ke aki (positif &amp; negatif) kencang, konektor LED nempel semua, dan <strong>fuse</strong> nggak putus. Ini penyebab paling umum lampu nggak nyala.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="num">03</div>
+        <div><h3>Nyalakan lewat saklar atau remote</h3>
+        <p>Kit Wardz Garage biasanya pakai saklar manual atau remote. Tekan <strong>ON</strong> di saklar, atau tombol power di remote. Kalau nggak respon, balik ke langkah 2.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="num">04</div>
+        <div><h3>Pilih warna &amp; mode</h3>
+        <p>Remote atau aplikasi bisa ganti warna RGB, mode breathing, strobe, fade, sampai ikut irama musik. Coba satu-satu, pilih yang paling cocok sama gaya kamu.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="num">05</div>
+        <div><h3>Atur kecerahan</h3>
+        <p>Buat harian cukup 30–50%. Kalau full terus, selain bikin silau pengendara lain, LED juga lebih cepat panas dan umurnya berkurang.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="num">06</div>
+        <div><h3>Matikan kalau sudah selesai</h3>
+        <p>Jangan biarkan nyala saat mobil diparkir lama. Aki bisa tekor, dan kamu bakal push start pagi-pagi. Nggak seru.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONNECT VIA WIFI ================= -->
+  <section>
+    <span class="kicker">kontrol dari HP</span>
+    <h2 class="h2">Cara Connect ke HP (via WiFi)</h2>
+    <p class="sub">Modul Wardz Garage memancarkan WiFi sendiri. HP kamu connect ke WiFi modul, lalu buka alamat IP-nya di browser. Nggak butuh internet, nggak butuh aplikasi tambahan.</p>
+
+    <!-- alur 4 langkah -->
+    <div class="wifi-flow">
+      <div class="wifi-node reveal">
+        <span class="step-tag">langkah 1</span>
+        <span class="ico">🔌</span>
+        <h4>Nyalakan modul</h4>
+        <p>Hidupkan underglow lewat saklar. Modul mulai memancarkan sinyal WiFi.</p>
+      </div>
+      <div class="wifi-node reveal">
+        <span class="step-tag">langkah 2</span>
+        <span class="ico">📶</span>
+        <h4>Connect WiFi</h4>
+        <p>Buka WiFi di HP, cari nama <strong>UnderGlow</strong>, dan masukkan password.</p>
+      </div>
+      <div class="wifi-node reveal">
+        <span class="step-tag">langkah 3</span>
+        <span class="ico">🌐</span>
+        <h4>Buka browser</h4>
+        <p>Ketuk alamat IP di bawah, atau ketik manual di Chrome/Safari.</p>
+      </div>
+      <div class="wifi-node reveal">
+        <span class="step-tag">langkah 4</span>
+        <span class="ico">🎨</span>
+        <h4>Kontrol LED</h4>
+        <p>Panel kontrol terbuka. Atur warna, mode, dan kecerahan menggunakan HP.</p>
+      </div>
+    </div>
+
+    <!-- IP highlight -->
+    <div class="ip-box reveal">
+      <div class="label">Alamat IP Panel Kontrol</div>
+      <div class="ip-address" id="ipAddress" title="Klik untuk copy">192.168.4.1</div>
+      <div class="ip-hint">Buka di browser HP setelah connect ke WiFi modul</div>
+      <button class="copy-btn" id="copyBtn">Salin IP</button>
+    </div>
+
+    <!-- detail langkah -->
+    <div class="wifi-detail">
+      <div class="item reveal">
+        <div class="n">1</div>
+        <div>
+          <h4>Hidupkan modul underglow</h4>
+          <p>Nyalakan lewat saklar atau remote seperti biasa. Tunggu sekitar <strong>5–10 detik</strong> sampai modul siap — biasanya ada LED indikator kecil yang berkedip.</p>
+        </div>
+      </div>
+
+      <div class="item reveal">
+        <div class="n">2</div>
+        <div>
+          <h4>Connect ke WiFi modul</h4>
+          <p>Buka <strong>Pengaturan → WiFi</strong> di HP. Cari jaringan bernama <strong>UnderGlow</strong> Password default biasanya <strong>123456789</strong> — cek stiker di modul kalau beda.</p>
+        </div>
+      </div>
+
+      <div class="item reveal">
+        <div class="n">3</div>
+        <div>
+          <h4>Buka 192.168.4.1 di browser</h4>
+          <p>Setelah tersambung WiFi, buka <strong>Chrome / Safari / browser apa aja</strong>, ketik <strong>192.168.4.1</strong> di address bar, lalu enter. Panel kontrol underGlow akan muncul.</p>
+        </div>
+      </div>
+
+      <div class="item reveal">
+        <div class="n">4</div>
+        <div>
+          <h4>Atur warna, mode &amp; kecerahan</h4>
+          <p>Di panel kontrol kamu bisa pilih mode (breathing, strobe, fade), atur brightness, sampai simpan preset. Semua langsung diterapkan ke lampu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wifi-note reveal">
+      <strong>Catatan penting:</strong> Saat HP terhubung ke WiFi modul, HP kamu <strong>tidak punya akses internet</strong> (karena WiFi modul bukan internet). Kalau HP komplain <strong>"no internet"</strong>, pilih <em><strong>"Tetap gunakan WiFi ini"</strong></em> / <em><strong>"Keep connection"</strong></em>. Ini normal.
+    </div>
+  </section>
+
+  <!-- ================= GALERI ================= -->
+  <section>
+    <span class="kicker">varian warna</span>
+    <h2 class="h2">Yang Sering Diambil</h2>
+    <p class="sub">Empat warna favorit dari pelanggan bengkel. Semua RGB, bisa diganti kapan aja.</p>
+
+    <div class="gallery">
+      <article class="card g1 reveal">
+        <div class="thumb"><div class="mini-glow"></div><div class="mini-car"></div></div>
+        <div class="info"><h4>Neon Purple</h4><span>paling laris, cocok buat malam </span></div>
+      </article>
+      <article class="card g2 reveal">
+        <div class="thumb"><div class="mini-glow"></div><div class="mini-car"></div></div>
+        <div class="info"><h4>Ice Cyan</h4><span>adem, kesannya futuristic</span></div>
+      </article>
+      <article class="card g3 reveal">
+        <div class="thumb"><div class="mini-glow"></div><div class="mini-car"></div></div>
+        <div class="info"><h4>Hot Pink</h4><span>buat yang berani tampil beda</span></div>
+      </article>
+      <article class="card g4 reveal">
+        <div class="thumb"><div class="mini-glow"></div><div class="mini-car"></div></div>
+        <div class="info"><h4>Toxic Green</h4><span>nyala dikit udah kelihatan</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TIPS ================= -->
+  <section>
+    <span class="kicker">penting, jangan dilewat</span>
+    <h2 class="h2">Catatan Sebelum Pasang</h2>
+
+    <div class="tips">
+      <h3>⚠ Baca dulu biar nggak nyesel</h3>
+      <ul>
+        <li>Underglow itu buat area privat atau saat parkir. Di jalan raya bisa kena tilang — aturannya jelas.</li>
+        <li>Rapikan kabel, jauhkan dari knalpot dan blok mesin yang panas.</li>
+        <li>Jangan nyalain semalaman saat mesin mati. Aki tekor, ujung-ujungnya dorong.</li>
+        <li>Kalau IP 192.168.4.1 nggak kebuka, cek dulu HP benar-benar tersambung ke WiFi modul — bukan WiFi rumah.</li>
+        <li>Kalau ragu, mending bawa ke bengkel. Salah pasang kelistrikan bisa fatal.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <span class="sig">— Wardz Garage</span>
+  Dibuat sambil ngopi di garasi. Ada pertanyaan? Mampir aja.<br>
+
+  <!-- Link co barang di footer -->
+  <a class="footer-buy" href="https://wa.me/6281234567890?text=Halo%20Wardz%20Garage%2C%20saya%20mau%20beli%20kit%20underglow" target="_blank" rel="noopener">🛒 Beli Kit Underglow Sekarang</a><br>
+
+  <a href="#sim">Coba simulatornya lagi ↑</a>
+</footer>
+
+<script>
+(function(){
+  const sim      = document.getElementById('sim');
+  const btnPower = document.getElementById('powerBtn');
+  const btnCar   = document.getElementById('btnCar');
+  const btnMotor = document.getElementById('btnMotor');
+  const status   = document.getElementById('status');
+  const bright   = document.getElementById('bright');
+  const floor    = document.getElementById('floor');
+  const strips   = document.querySelectorAll('[data-glow]');
+  const swatches = document.querySelectorAll('.swatch');
+  const ipEl     = document.getElementById('ipAddress');
+  const copyBtn  = document.getElementById('copyBtn');
+
+  let on = false;
+  let color = '#b026ff';
+  let isMotor = false;
+
+  function hexToRgba(hex, a){
+    const h = hex.replace('#','');
+    const r = parseInt(h.substring(0,2),16);
+    const g = parseInt(h.substring(2,4),16);
+    const b = parseInt(h.substring(4,6),16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  function colorName(hex){
+    const map = {
+      '#b026ff':'Neon Purple',
+      '#22e0ff':'Ice Cyan',
+      '#ff2e88':'Hot Pink',
+      '#4dff7a':'Toxic Green',
+      '#ffd23f':'Sun Yellow'
+    };
+    return map[hex] || hex;
+  }
+
+  function render(){
+    const level = bright.value / 100;
+
+    if(on){
+      const glowCore  = hexToRgba(color, 0.85);
+      const glowMid   = hexToRgba(color, 0.45 + level*0.3);
+      const glowSoft  = hexToRgba(color, 0.15 + level*0.3);
+      const ambient   = hexToRgba(color, 0.08 + level*0.16);
+      const floorCol  = hexToRgba(color, 0.22 + level*0.45);
+
+      sim.classList.add('on');
+      sim.style.setProperty('--ambient', ambient);
+
+      strips.forEach(function(el){
+        el.style.background = color;
+        el.style.boxShadow =
+          `0 0 ${4 + level*6}px ${glowCore},` +
+          `0 0 ${12 + level*18}px ${glowMid},` +
+          `0 0 ${26 + level*38}px ${glowSoft}`;
+      });
+
+      floor.style.background = floorCol;
+
+      const kendaraan = isMotor ? 'Motor' : 'Mobil';
+      status.textContent = `${kendaraan} menyala — ${colorName(color)}, terang ${bright.value}%.`;
+      btnPower.textContent = 'Matikan';
+      btnPower.setAttribute('aria-pressed','true');
+    } else {
+      sim.classList.remove('on');
+      sim.style.setProperty('--ambient','transparent');
+
+      strips.forEach(function(el){
+        el.style.background = '#2a2238';
+        el.style.boxShadow = 'none';
+      });
+      floor.style.background = 'transparent';
+
+      status.textContent = 'Lampu masih mati. Tekan tombol di atas.';
+      btnPower.textContent = 'Nyalakan';
+      btnPower.setAttribute('aria-pressed','false');
+    }
+  }
+
+  function setVehicle(motor){
+    isMotor = motor;
+    sim.classList.toggle('is-motor', motor);
+    sim.classList.toggle('is-car', !motor);
+
+    btnMotor.classList.toggle('active', motor);
+    btnCar.classList.toggle('active', !motor);
+    btnMotor.setAttribute('aria-pressed', motor ? 'true' : 'false');
+    btnCar.setAttribute('aria-pressed', motor ? 'false' : 'true');
+
+    render();
+  }
+
+  btnPower.addEventListener('click', function(){ on = !on; render(); });
+  btnCar.addEventListener('click', function(){ setVehicle(false); });
+  btnMotor.addEventListener('click', function(){ setVehicle(true); });
+  bright.addEventListener('input', render);
+
+  swatches.forEach(function(sw){
+    sw.addEventListener('click', function(){
+      swatches.forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      color = sw.dataset.color;
+      if(!on) on = true;
+      render();
+    });
+  });
+
+  /* copy IP */
+  function copyIP(){
+    const ip = '192.168.4.1';
+    function done(){
+      copyBtn.textContent = '✓ Tersalin';
+      copyBtn.classList.add('copied');
+      setTimeout(function(){
+        copyBtn.textContent = 'Salin IP';
+        copyBtn.classList.remove('copied');
+      }, 1800);
+    }
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ip).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+
+    function fallback(){
+      const ta = document.createElement('textarea');
+      ta.value = ip;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ /* diem aja */ }
+      document.body.removeChild(ta);
+    }
+  }
+
+  copyBtn.addEventListener('click', copyIP);
+  ipEl.addEventListener('click', copyIP);
+
+  /* animasi reveal */
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(function(el){
+    observer.observe(el);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
